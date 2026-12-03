@@ -48,7 +48,7 @@ function goToTag(tagName: string) {
     <div
         v-if="tagList.length > 0"
         :class="[showShadow && 'shadow-md']"
-        class="glass w-full rounded-lg border border-black/5 p-3 transition-all duration-200 dark:border-white/8"
+        class="glass scroll-y-hidden max-h-40 w-full rounded-lg border border-black/5 p-3 transition-all duration-200 dark:border-white/8"
     >
         <div class="flex flex-wrap gap-2">
             <div
