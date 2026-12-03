@@ -5,7 +5,7 @@ import sharp from 'sharp';
 /** 压缩时允许的最长边像素 */
 const maxSize = 1440;
 
-type CompressResult = {
+interface CompressResult {
     /** 处理后的 Sharp 实例 */
     image: sharp.Sharp;
     /** 压缩后的图片缓冲区 */
@@ -20,7 +20,7 @@ type CompressResult = {
     inFile: string;
     /** 输出文件路径 */
     outFile: string;
-};
+}
 
 /**
  * 使用 Sharp 压缩单张图片，必要时按最长边缩放
@@ -80,12 +80,7 @@ export async function compressImages(files: string[]): Promise<void> {
         files.map(async (file) => {
             const buffer = await fs.readFile(file);
             const image = sharp(buffer);
-            const { percent, outFile, outBuffer } = await compressSharp(
-                image,
-                buffer,
-                file,
-                file,
-            );
+            const { percent, outFile, outBuffer } = await compressSharp(image, buffer, file, file);
             if (percent <= -0.1) {
                 await fs.writeFile(outFile, outBuffer);
             }
