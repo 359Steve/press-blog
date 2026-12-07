@@ -1,9 +1,9 @@
 type PhotoAsset = Pick<Photo, 'name' | 'url'>;
 
-type PhotoMetaEntry = {
+interface PhotoMetaEntry {
     name: string;
     data: PhotoMate;
-};
+}
 
 /** 相册中的实况视频资源列表 */
 const movModules = Object.entries(
@@ -43,6 +43,17 @@ const metaInfo = Object.entries(
     };
 });
 
+/** 相册图片对应的深度图资源 */
+const depthImages = new Map(
+    Object.entries(
+        import.meta.glob<string>('./album/**/*-depth.png', {
+            eager: true,
+            query: '?url',
+            import: 'default',
+        }),
+    ).map(([name, url]) => [name.replace(/-depth\.png$/, '').replace(/^\.\//, ''), url] as const),
+);
+
 /** 相册照片数据，按文件名倒序排列 */
 const photos = Object.entries(
     import.meta.glob<string>('./album/**/*.{jpg,png,JPG,PNG}', {
@@ -51,10 +62,12 @@ const photos = Object.entries(
         import: 'default',
     }),
 )
+    .filter(([name]) => !name.toLowerCase().endsWith('-depth.png'))
     .map(([name, url]): Photo => {
         name = name.replace(/\.\w+$/, '').replace(/^\.\//, '');
         return {
             ...metaInfo.find((info) => info.name === name)?.data,
+            depthUrl: depthImages.get(name),
             live: metaMov(name),
             name,
             url,

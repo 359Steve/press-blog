@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer';
 import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { pipeline, RawImage } from '@huggingface/transformers';
 import { encode as blurhashEncode } from 'blurhash';
 import ExifReader from 'exifreader';
 import fg from 'fast-glob';
@@ -14,17 +15,22 @@ import { compressSharp } from './img-compress';
 const FOLDER = fileURLToPath(new URL('../photos/album', import.meta.url));
 /** 拍摄时间距当前不足一小时则视为无效 */
 const ONE_HOUR_MS = 60 * 60 * 1000;
+/** 单目深度估计模型 */
+const DEPTH_MODEL = 'onnx-community/depth-anything-v2-small';
 /** 相册支持的图片扩展名 */
 const IMAGE_EXTS = ['jpg', 'jpeg', 'png'] as const;
 /** fast-glob 扫描相册文件的配置 */
 const fgOpt = { caseSensitiveMatch: false, absolute: true, cwd: FOLDER };
+let depthEstimatorPromise: ReturnType<typeof pipeline<'depth-estimation'>> | undefined;
 
 /**
  * 获取相册目录下待处理的图片路径
  * @returns 按路径排序的图片绝对路径列表
  */
 async function getImageFiles(): Promise<string[]> {
-    return (await fg('**/*.{jpg,png,jpeg,heic}', fgOpt)).sort((a, b) => a.localeCompare(b));
+    return (await fg('**/*.{jpg,png,jpeg,heic}', fgOpt))
+        .filter((filepath) => !basename(filepath).toLowerCase().endsWith('-depth.png'))
+        .sort((a, b) => a.localeCompare(b));
 }
 
 /**
@@ -94,6 +100,31 @@ async function generateBlurhash(buffer: Buffer): Promise<string> {
 }
 
 /**
+ * 为图片生成同名灰度深度图，已存在时跳过
+ * @param filepath - 原始图片路径
+ */
+async function generateDepthMap(filepath: string): Promise<void> {
+    const depthPath = filepath.replace(/\.\w+$/, '-depth.png');
+    if (existsSync(depthPath)) {
+        return;
+    }
+
+    depthEstimatorPromise ??= pipeline('depth-estimation', DEPTH_MODEL);
+
+    const ext = normExt(filepath);
+    let input: string | RawImage = filepath;
+    if (ext === '.heic') {
+        const buffer = await fs.readFile(filepath);
+        const heicBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength);
+        const jpegBuffer = Buffer.from(await convert({ buffer: heicBuffer, format: 'JPEG', quality: 0.9 }));
+        input = await RawImage.fromBlob(new Blob([Uint8Array.from(jpegBuffer)], { type: 'image/jpeg' }));
+    }
+
+    const { depth } = await (await depthEstimatorPromise)(input);
+    await depth.save(depthPath);
+}
+
+/**
  * 转换、压缩并重命名单张照片，同时同步 MOV 与 JSON
  * @param filepath - 原始图片路径
  */
@@ -106,7 +137,8 @@ async function processPhoto(filepath: string): Promise<void> {
 
     // HEIC 转 JPG
     if (ext === '.heic') {
-        buffer = Buffer.from(await convert({ buffer: new Uint8Array(buffer), format: 'JPEG', quality: 0.9 }));
+        const heicBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength);
+        buffer = Buffer.from(await convert({ buffer: heicBuffer, format: 'JPEG', quality: 0.9 }));
         ext = '.jpg';
     }
 
@@ -150,6 +182,10 @@ async function cleanOrphanFile(): Promise<void> {
 async function main(): Promise<void> {
     const files = await getImageFiles();
     for (const file of files) await processPhoto(file);
+
+    const processedFiles = await getImageFiles();
+    for (const file of processedFiles) await generateDepthMap(file);
+
     await cleanOrphanFile();
 }
 

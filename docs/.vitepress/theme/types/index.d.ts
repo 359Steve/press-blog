@@ -36,6 +36,8 @@ interface Photo extends PhotoMate {
     name: string;
     /** 图片访问地址 */
     url: string;
+    /** 对应的单目深度图地址 */
+    depthUrl?: string;
     /** 同名实况视频信息 */
     live?: Pick<Photo, 'url' | 'name'>;
 }
