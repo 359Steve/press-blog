@@ -20,6 +20,7 @@
         "blurhash": "^2.0.5",
         "branch-canvas": "^1.0.2",
         "heic-convert": "^2.1.0",
+        "img-auto-parallax": "^0.3.2",
         "livephotoskit": "^1.5.6",
         "markdown-it-attrs": "^4.3.1",
         "markdown-it-container": "^4.0.0",

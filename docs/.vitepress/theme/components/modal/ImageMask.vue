@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import * as livephotoskit from 'livephotoskit';
 
-const { src, alt, live } = defineProps<{
+const { src, depthUrl, alt, live } = defineProps<{
     src: string;
+    depthUrl: string;
     alt: string;
     live?: Photo['live'];
 }>();
@@ -45,9 +46,10 @@ onBeforeUnmount(() => {
 
 <template>
     <div v-if="live" ref="livePhotoRef" class="h-full w-full" />
-    <img
+    <img-auto-parallax
         v-else
         :src
+        :src-depth="depthUrl"
         :alt
         loading="lazy"
         decoding="async"

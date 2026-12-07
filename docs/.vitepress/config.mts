@@ -77,6 +77,13 @@ export default defineConfig({
 
     cleanUrls: true,
     srcDir: 'src',
+    vue: {
+        template: {
+            compilerOptions: {
+                isCustomElement: (tag) => tag === 'img-auto-parallax',
+            },
+        },
+    },
 
     sitemap: {
         hostname: SITE_URL,
