@@ -184,7 +184,13 @@ async function main(): Promise<void> {
     for (const file of files) await processPhoto(file);
 
     const processedFiles = await getImageFiles();
-    for (const file of processedFiles) await generateDepthMap(file);
+    const total = processedFiles.length;
+    for (const [index, file] of processedFiles.entries()) {
+        const depthPath = file.replace(/\.\w+$/, '-depth.png');
+        const status = existsSync(depthPath) ? '已存在，跳过' : '正在生成';
+        console.log(`[深度图] ${index + 1}/${total} ${status}: ${basename(file)}`);
+        await generateDepthMap(file);
+    }
 
     await cleanOrphanFile();
 }
