@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { Component } from 'vue';
-import BranchCanvas from 'branch-canvas';
-import VPLoadingIndicator from 'vp-loading-indicator';
+import { BranchCanvas } from 'branch-canvas';
+import { VPLoadingIndicator } from 'vp-loading-indicator';
 import AboutLayout from './AboutLayout.vue';
 import BlogLayout from './BlogLayout.vue';
 import IndexLayout from './IndexLayout.vue';
