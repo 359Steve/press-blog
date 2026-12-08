@@ -8,7 +8,7 @@ const getDate = computed(() => (frontmatter.value.date ? transformDate(new Date(
 </script>
 
 <template>
-    <div class="vp-doc mt-6 w-full">
+    <div class="vp-doc w-full">
         <span class="text-2xl font-semibold">
             {{ frontmatter.title }}
         </span>

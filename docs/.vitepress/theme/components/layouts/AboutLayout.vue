@@ -1,7 +1,7 @@
 <script lang="ts" setup></script>
 
 <template>
-    <div class="vp-doc mt-6 w-full">
+    <div class="vp-doc w-full">
         <Content />
     </div>
 </template>

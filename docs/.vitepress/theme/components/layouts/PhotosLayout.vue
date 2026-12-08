@@ -8,7 +8,7 @@ const translate = ref<boolean>(true);
 
 <template>
     <div class="w-full">
-        <div class="fixed top-16 flex items-center justify-center py-2 lg:top-6">
+        <div class="absolute z-9 flex items-center justify-center">
             <Icon
                 :icon="translate ? 'ri-grid-line' : 'ri-layout-masonry-line'"
                 width="26"
@@ -16,7 +16,7 @@ const translate = ref<boolean>(true);
                 @click="translate = !translate"
             />
         </div>
-        <div class="grid grid-cols-1 gap-4 pt-8 md:grid-cols-2 lg:grid-cols-3 lg:pt-10 xl:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <div v-for="(photo, idx) in photos" :key="idx" class="cursor-pointer">
                 <img-auto-parallax
                     v-preview="{

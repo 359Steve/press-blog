@@ -26,7 +26,7 @@ function isActive(item: NavItemWithIcon): boolean {
                 class="flex h-full w-full items-center justify-center gap-4 px-0 text-center text-base leading-10 hover:cursor-pointer"
                 :class="[
                     isActive(item)
-                        ? 'bg-blog-accent rounded-lg text-white shadow-[0_0_10px_var(--color-blog-accent)]'
+                        ? 'bg-blog-accent rounded-lg text-white shadow-[0_1px_8px_var(--color-blog-accent)]'
                         : 'text-blog-tertiary bg-inherit',
                 ]"
                 @click="$emit('toPath', item.link)"

@@ -22,7 +22,11 @@ const changeTheme = (e: MouseEvent) => toggleAppearance?.(e);
             class="aspect-square w-full cursor-pointer rounded-full object-cover shadow-[6px_2px_20px_var(--color-blog-shadow)]"
             @click="$emit('toPath', logoLink)"
         />
-        <div class="absolute top-0 left-0 z-10 cursor-pointer" @click="changeTheme">
+        <div
+            class="absolute top-0 left-0 z-10 cursor-pointer"
+            :class="[isDark ? 'text-white' : '']"
+            @click="changeTheme"
+        >
             <Icon :icon="isDark ? 'ri:sun-fill' : 'ri:moon-clear-fill'" width="22" />
         </div>
     </div>

@@ -17,7 +17,7 @@ const filteredPosts = computed(() => {
 <template>
     <div class="w-full px-2">
         <FilterLabel />
-        <div v-if="filteredPosts && filteredPosts.length > 0" class="index-list grid w-full grid-cols-1 gap-5 sm:gap-6">
+        <div v-if="filteredPosts && filteredPosts.length > 0" class="index-list grid w-full grid-cols-1 gap-5">
             <div
                 v-for="{ frontmatter: item, ...args } in filteredPosts"
                 :key="args.url"
