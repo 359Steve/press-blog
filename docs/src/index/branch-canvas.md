@@ -2,7 +2,7 @@
 layout: index
 index: true
 title: 'Branch Canvas 基于 Vue 3 + Canvas 实现'
-cover: '/images/posts/branch-canvas/1.png'
+cover: '/images/posts/branch-canvas/cover.png'
 description: '一个基于 Vue 3 的轻量级柳枝背景插件，可以轻松在网页或组件中生成飘动的柳枝背景效果，适合用于网站、博客、活动页面等场景，增加自然灵动的视觉感'
 category:
     - bar
@@ -15,20 +15,24 @@ tags:
       icon: devicon:canva
       color: #000000
       url: https://canvas.apps.chrome/
-    - name: Vite
-      icon: devicon:vitejs
+    - name: GitHub
+      icon: ri:github-fill
       color: #000000
-      url: https://v3.vitejs.dev/guide/
+      url: https://github.com/359Steve/branch-canvas.git
 date: 2026-03-02
 ---
 
 > 感谢作者 [antfu](https://github.com/antfu/){.text-blog-primary} 原文链接：[梅开二度](https://www.bilibili.com/video/BV1wY411n7er/?spm_id_from=333.1387.homepage.video_card.click&vd_source=ecef86ade37287f107edb6964d526922){.text-blog-primary}
 
+> 安装：npm install branch-canvas
+
 ---
 
 ### 我把一个直播里的小 Demo，做成了一个开源组件
 
-有时候，一个很有意思的开源项目，并不是从一个宏大的计划开始的。可能只是某次直播、某段代码、或者一个看起来很随意的小实验。这个组件 `Branch Canvas` 的灵感，就来自于一次 **[@antfu](https://github.com/antfu)** 的直播。当时他在直播里写了一个用 **Canvas 生成树枝生长动画** 的小 Demo。代码不复杂，但效果非常有意思：线条会从屏幕边缘慢慢生长出来，像树枝一样不断分叉，最后形成一种自然的背景纹理。那一刻我就在想：
+有时候，一个很有意思的开源项目，并不是从一个宏大的计划开始的。可能只是某次直播、某段代码、或者一个看起来很随意的小实验。这个组件 `Branch Canvas` 的灵感，就来自于一次 **[@antfu](https://github.com/antfu)** 的直播。
+
+当时他在直播里写了一个用 **Canvas 生成树枝生长动画** 的小 Demo。代码不复杂，但效果非常有意思：线条会从屏幕边缘慢慢生长出来，像树枝一样不断分叉，最后形成一种自然的背景纹理。那一刻我就在想：
 
 > 这个效果如果做成一个组件，用在博客背景里应该会很有意思。
 
@@ -161,6 +165,6 @@ const mask = 'radial-gradient(circle, transparent, black)';
 
 ---
 
-虽然只是一个很小的组件，但整个过程其实挺有意思的。如果你也在做自己的博客或者个人网站，也许可以试试在背景里放一点这样的动态细节。它不会抢走内容的注意力，但会让页面多一点点生命力。
+> 项目地址：[BranchCanvs](https://github.com/359Steve/branch-canvas.git)
 
-> 项目地址：[BranchCanvs](https://github.com/359Steve/bjbn-map.git)
+虽然只是一个很小的组件，但整个过程其实挺有意思的。如果你也在做自己的博客或者个人网站，也许可以试试在背景里放一点这样的动态细节。它不会抢走内容的注意力，但会让页面多一点点生命力。

@@ -2,7 +2,7 @@
 layout: index
 index: true
 title: 'leaflet-track-playback 通用轨迹播放插件'
-cover: /images/posts/leaflet-trackplayback/playback.png
+cover: /images/posts/leaflet-trackplayback/cover.png
 description: 一个可直接加入 Leaflet 地图的轨迹回放图层，支持按距离或时间戳播放，并提供进度事件、方向箭头和旋转标记。
 category:
     - map
@@ -54,6 +54,8 @@ import { TrackPlayback, type UAVTrajectoryPoint } from 'leaflet-track-playback';
 同时导出 `TrackPlaybackEventName`、`TrackPlaybackLifecycleHandler`、`TrackPlaybackEventHandler`、`TrackPlaybackPosition`、`TrackPlaybackPolylineDecorator`、`TrackPlaybackPolylineDecoratorOptions` 和 `TrackPlaybackPolylineDecoratorPattern`。
 
 ---
+
+> 项目地址：[GitHub](https://github.com/359Steve/leaflet-track-playback)
 
 ### 快速开始
 
@@ -110,8 +112,6 @@ function point(seconds: number, lat: number, lon: number, yaw: number): UAVTraje
 ```
 
 构造函数只校验并准备轨迹，不会绘制或自动播放。调用 `addTo(map)` 后，插件才会创建图层；调用 `start()` 后开始移动。新实例默认处于暂停状态。若要在回放过程中更新界面，可以监听 `progress` 事件，示例中回调参数依次为进度、当前位置和轨迹点索引。
-
-> 项目地址：[GitHub](https://github.com/359Steve/leaflet-track-playback)
 
 ---
 

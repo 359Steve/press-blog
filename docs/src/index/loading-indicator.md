@@ -2,7 +2,7 @@
 layout: index
 index: true
 title: 'VP Loading Indicator 基于 Vue 3，适配 VitePress'
-cover: '/images/posts/loading-indicator/1.png'
+cover: '/images/posts/loading-indicator/cover.png'
 description: '基于 Vue 3 的 VitePress 顶部加载进度条组件，适用于文档站或 Vue 应用中的页面加载指示'
 category:
     - bar
@@ -15,10 +15,10 @@ tags:
       icon: devicon:vitejs
       color: #000000
       url: https://v3.vitejs.dev/guide/
-    - name: MarkDown
-      icon: vscode-icons:file-type-markdown
+    - name: GitHub
+      icon: ri:github-fill
       color: #000000
-      url: https://www.markdownguide.org/
+      url: https://github.com/359Steve/vp-loading-indicator.git
 date: 2026-03-04
 ---
 
@@ -48,6 +48,8 @@ date: 2026-03-04
 - 更优雅的 VitePress 集成方式
 
 于是我自己封装了一个。
+
+> npm install vp-loading-indicator
 
 ---
 
@@ -158,6 +160,6 @@ import VPLoadingIndicator from 'vp-loading-indicator';
 
 ### 小结
 
-VP Loading Indicator 用 Vue 3 响应式 + 单例 composable + VitePress 路由钩子，实现了一个可配置、可扩展的顶部加载条：默认 atan 缓动、可自定义进度函数，throttle/hideDelay/resetDelay 控制时序，单例在组件全部卸载后自动清理。如果你也在用 VitePress 或 Vue 3 文档站，不妨按需接入或在此基础上改一版自己的进度条。
+> 项目地址：[VPLoadingIndicator](https://github.com/359Steve/vp-loading-indicator.git)
 
-> 项目地址：[VPLoadingIndicator](https://github.com/359Steve/bjbn-map.git)
+VP Loading Indicator 用 Vue 3 响应式 + 单例 composable + VitePress 路由钩子，实现了一个可配置、可扩展的顶部加载条：默认 atan 缓动、可自定义进度函数，throttle/hideDelay/resetDelay 控制时序，单例在组件全部卸载后自动清理。如果你也在用 VitePress 或 Vue 3 文档站，不妨按需接入或在此基础上改一版自己的进度条。

@@ -135,6 +135,6 @@ const projects: LiquidBubbleImage[] = [
 
 ## 小结
 
-`LiquidBubble` 将固定结构的按钮与可配置气泡组合起来。接入时设置好父容器高度和按钮文案，再按需传入颜色、气泡数量或图片，就可以为页面的重点操作添加轻量、易集成的动效。
-
 > 项目地址：[animate-bubbles](https://github.com/359Steve/animate-bubbles)
+
+`LiquidBubble` 将固定结构的按钮与可配置气泡组合起来。接入时设置好父容器高度和按钮文案，再按需传入颜色、气泡数量或图片，就可以为页面的重点操作添加轻量、易集成的动效。

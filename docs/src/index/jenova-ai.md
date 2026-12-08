@@ -2,7 +2,7 @@
 layout: index
 index: true
 title: AI 图层提取器：在几秒钟内将任何图像分离为可编辑图层
-cover: /images/posts/jenova/jenova.png
+cover: /images/posts/jenova/cover.png
 description: 在2026年，AI图层提取器已经从一个研究领域的好奇心变成了生产中必不可少的工具
 category:
     - cpu

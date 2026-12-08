@@ -2,7 +2,7 @@
 layout: index
 index: true
 title: Nuxt后端架构搭建流程
-cover: /images/posts/nuxt-server/nuxt-server.png
+cover: /images/posts/nuxt-server/cover.png
 description: 基于 Nuxt 3 全栈框架，从零搭建一个具备分层架构、依赖注入、JWT 鉴权、Redis 缓存的后端服务，适合想用一套技术栈覆盖前后端的开发者。
 category:
     - fullstack
