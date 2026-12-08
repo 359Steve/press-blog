@@ -102,6 +102,8 @@ const projects: LiquidBubbleImage[] = [
 
 ### 常用配置
 
+:::doctable
+
 | 属性                       | 默认值                           | 说明                                         |
 | -------------------------- | -------------------------------- | -------------------------------------------- |
 | `count`                    | `6`                              | 未传入 `images` 时的气泡数量                 |
@@ -114,6 +116,8 @@ const projects: LiquidBubbleImage[] = [
 | `paused`                   | `false`                          | 暂停或继续动画                               |
 | `target-offset`            | `24px`                           | 按钮距容器底部的距离；传入数字时按像素计算   |
 | `link-target` / `link-rel` | `_blank` / `noopener noreferrer` | 图片链接的打开方式和 `rel` 属性              |
+
+:::
 
 组件还提供 `bubble` 具名插槽，可自定义气泡内容，并接收 `index`、可选的 `image` 和像素单位的 `size`。传入 `images` 时，自定义插槽会替代默认图片渲染；它不会替换按钮。组件触发 `click` 事件时会传出原始 `MouseEvent`，根容器也支持常规的 `class`、`style` 和 HTML 属性。
 
