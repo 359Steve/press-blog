@@ -1,7 +1,10 @@
 {
 	"extends": "@vue/tsconfig/tsconfig.dom.json",
 	"compilerOptions": {
-		"types": ["vite/client", "vitepress/client"],
+		"types": [
+			"vite/client",
+			"vitepress/client"
+		],
 		"paths": {
 			"@/*": [
 				"./docs/.vitepress/*"

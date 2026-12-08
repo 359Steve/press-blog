@@ -45,11 +45,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div v-if="live" ref="livePhotoRef" class="h-full w-full" />
+    <div v-if="live" ref="livePhotoRef" class="relative h-full w-full" />
     <img-auto-parallax
         v-else
         :src
         :src-depth="depthUrl"
+        focus-blur="0.3"
+        focus-blur-on="hover"
+        smoothing="400"
         :alt
         loading="lazy"
         decoding="async"
