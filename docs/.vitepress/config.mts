@@ -93,6 +93,9 @@ export default defineConfig({
         server: {
             port: 3000,
         },
+        ssr: {
+            noExternal: true,
+        },
         plugins: [
             AutoImport({
                 imports: ['vitepress', 'vue', '@vueuse/core', 'pinia'],
