@@ -369,7 +369,7 @@ export class AppModule {}
 
 :::contentimage
 
-![框架对比](/images/posts/nuxt-nest/1.png)
+![框架对比](/images/posts/nuxt-nest/cover.png)
 
 :::
 
